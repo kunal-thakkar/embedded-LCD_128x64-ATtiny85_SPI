@@ -1,22 +1,19 @@
-# LG128649 128x64 LCD with Digispark ATtiny85
+# LG128649 128x64 LCD with ESP-12E
 
 This repository contains an Arduino sketch for testing an **LG128649 128x64
-LCD module** with a **Digispark ATtiny85**. The module PCB is also marked
+LCD module** with a **ESP-12E**. The module PCB is also marked
 `LP60A`. The sketch sends commands and display data over a three-wire serial
 interface; its command framing is consistent with an ST7920-compatible
 controller, although the exact controller is not confirmed.
 
 ## Signal connections
 
-| LCD header pin | Signal | Digispark ATtiny85 |
+| LCD header pin | Signal | ESP-12E |
 | --- | --- | --- |
-| 4 | CS | D2 |
-| 5 | SID (serial data) | D1 |
-| 6 | CLK (serial clock) | D0 |
+| 4 | CS | D0 |
+| 5 | SID (serial data) | D7 |
+| 6 | CLK (serial clock) | D5 |
 
-These are Digispark Arduino pin numbers, not the ATtiny85 package pin numbers.
-On the bare ATtiny85, D0/PB0 is physical pin 5, D1/PB1 is physical pin 6, and
-D2/PB2 is physical pin 7.
 
 The LCD also needs power and a common ground. Confirm the module's header
 numbering and supply requirements before wiring; do not assume the signal
@@ -48,7 +45,7 @@ PSB and reset requirements can vary.
 
 ## Example
 
-Upload [`HelloWorld.ino`](HelloWorld.ino) to the Digispark. It initializes the
+Upload [`LCD_128x64_SPI.ino`](LCD_128x64_SPI.ino) to the ESP-12E. It initializes the
 display and writes a short text test. The signal pin mapping is defined at the
 top of the sketch:
 
